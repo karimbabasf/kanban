@@ -2,7 +2,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { Plus } from "lucide-react";
 import { store, useStore, type Editing } from "../model/store";
-import { lanesOf } from "../model/ops";
+import { lanesOf, stageOf } from "../model/ops";
 import type { Card, Lane } from "../model/types";
 import * as a from "../actions";
 import { dueLabel } from "../dates";
@@ -98,7 +98,7 @@ const LaneView = memo(function LaneView({ lane, cards: all, q, focused, selId, e
   if (slot !== null) items.splice(Math.min(slot, items.length), 0, <motion.div key="slot" layout="position" className="slot" style={{ height: slotH }} />);
 
   return (
-    <section className={`lane${focused ? " focused" : ""}`} data-lane={lane.id} aria-label={lane.name}>
+    <section className={`lane${focused ? " focused" : ""}`} data-lane={lane.id} data-stage={stageOf(lane.name)} aria-label={lane.name}>
       <header className="lane-head" onDoubleClick={() => store.setUi({ editing: { kind: "lane", laneId: lane.id } })}>
         <Count n={q ? cards.length : all.length} />
         {editing?.kind === "lane" ? (

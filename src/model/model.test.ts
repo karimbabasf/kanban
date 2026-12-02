@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardsOf, createBoard, createCard, deleteBoard, deleteCard, lanesOf, moveCard, moveLane, seed, updateCard } from "./ops";
+import { cardsOf, createBoard, createCard, deleteBoard, deleteCard, lanesOf, moveCard, moveLane, seed, stageOf, updateCard } from "./ops";
 import { diff, isEmpty } from "./diff";
 import { emptyData } from "./types";
 
@@ -64,5 +64,13 @@ describe("cards", () => {
     const d = seed();
     expect(Object.keys(d.boards)).toHaveLength(1);
     expect(Object.keys(d.cards).length).toBeGreaterThan(4);
+  });
+});
+
+describe("lane stage", () => {
+  it("reads doing and done from the lane name, and nothing from other names", () => {
+    expect(["Doing", " in progress ", "WIP", "Review"].map(stageOf)).toEqual(["doing", "doing", "doing", "doing"]);
+    expect(["Done", "Done!", "Shipped", "completed"].map(stageOf)).toEqual(["done", "done", "done", "done"]);
+    expect(["To do", "Backlog", "Not done", "Doing later"].map(stageOf)).toEqual([undefined, undefined, undefined, undefined]);
   });
 });

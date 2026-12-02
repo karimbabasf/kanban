@@ -154,6 +154,20 @@ input.lane-name { background: var(--paper-up); border-radius: 8px; padding: 0 8p
 .card.stock-sage, .ph-card.stock-sage { background: var(--stock-sage); }
 .card.stock-clay, .ph-card.stock-clay { background: var(--stock-clay); }
 .card.stock-lilac, .ph-card.stock-lilac { background: var(--stock-lilac); }
+/* Stage, from the lane name. Doing drifts through its own color; Done goes grey. */
+.card, .ph-card { --g1: #9fe6ac; --g2: #e2fadc; }
+.card.stock-sun, .ph-card.stock-sun { --g1: var(--stock-sun); }
+.card.stock-sky, .ph-card.stock-sky { --g1: var(--stock-sky); }
+.card.stock-sage, .ph-card.stock-sage { --g1: var(--stock-sage); }
+.card.stock-clay, .ph-card.stock-clay { --g1: var(--stock-clay); }
+.card.stock-lilac, .ph-card.stock-lilac { --g1: var(--stock-lilac); }
+.card[class*="stock-"], .ph-card[class*="stock-"] { --g2: color-mix(in oklab, var(--g1) 40%, #fff); }
+[data-stage="doing"] .card:not(.composer), [data-stage="doing"] .ph-card {
+  background: linear-gradient(115deg, var(--g1), var(--g2) 50%, var(--g1)) 0 0 / 300% 100%;
+  animation: drift 7s ease-in-out infinite alternate;
+}
+@keyframes drift { to { background-position: 100% 0; } }
+[data-stage="done"] .card:not(.composer), [data-stage="done"] .ph-card { background: var(--paper); color: var(--muted); }
 .card .title { line-height: 1.32; overflow-wrap: anywhere; }
 .card .due { margin-top: 8px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .card .due.late { color: var(--red); }
@@ -342,4 +356,5 @@ input.ph-row { background: var(--paper-up); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  [data-stage] .card, [data-stage] .ph-card { animation: none; }
 }

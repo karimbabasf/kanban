@@ -8,6 +8,14 @@ export const lanesOf = (d: Data, boardId: Id): Lane[] =>
   Object.values(d.lanes).filter((l) => l.boardId === boardId).sort(byPos);
 export const cardsOf = (d: Data, laneId: Id): Card[] =>
   Object.values(d.cards).filter((c) => c.laneId === laneId).sort(byPos);
+/** Lanes carry no type, so the stage comes from the name: "Doing" and "Done" style their cards. */
+export type Stage = "doing" | "done";
+const DOING = /^(doing|in progress|wip|active|now|working|in review|review)$/;
+const DONE = /^(done|complete|completed|finished|shipped|closed)$/;
+export function stageOf(name: string): Stage | undefined {
+  const n = name.trim().toLowerCase().replace(/[.!]+$/, "");
+  return DOING.test(n) ? "doing" : DONE.test(n) ? "done" : undefined;
+}
 export const cardCount = (d: Data, boardId: Id): number => {
   const lanes = new Set(lanesOf(d, boardId).map((l) => l.id));
   let n = 0;

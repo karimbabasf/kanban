@@ -235,7 +235,7 @@ function LanePage({ lane, cards, next, onOpen, onMove, onDelete }: {
 }) {
   return (
     <section className="ph-page" aria-label={lane.name}>
-      <div className="ph-lane">
+      <div className="ph-lane" data-stage={ops.stageOf(lane.name)}>
         <AnimatePresence initial={false}>
           {cards.map((c) => (
             <motion.div
