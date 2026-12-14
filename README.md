@@ -75,10 +75,9 @@ git clone https://github.com/karimbabasf/kanban
 cd kanban
 npm install
 npm run app
-open /Applications/Kanban.app
 ```
 
-`npm run app` builds the app and installs it to `/Applications`, replacing the old copy. Run it again after every change. The app is not signed, but a build from source opens without a Gatekeeper warning.
+`npm run app` builds the app, installs it to `/Applications` in place of the old copy, and relaunches it. Run it again after every change. The app is not signed, but a build from source opens without a Gatekeeper warning.
 
 For development:
 
