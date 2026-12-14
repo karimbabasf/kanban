@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "app": "tauri build --bundles app && rm -rf /Applications/Kanban.app && ditto src-tauri/target/release/bundle/macos/Kanban.app /Applications/Kanban.app"
   },
   "dependencies": {
     "@fontsource-variable/google-sans-flex": "5.3.2",

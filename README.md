@@ -74,11 +74,11 @@ You need macOS, Node 22 or later, and Rust (stable), plus the Xcode command line
 git clone https://github.com/karimbabasf/kanban
 cd kanban
 npm install
-npm run tauri build -- --bundles app
-open src-tauri/target/release/bundle/macos/Kanban.app
+npm run app
+open /Applications/Kanban.app
 ```
 
-Drag `Kanban.app` into `/Applications` to keep it. The app is not signed, but a build from source opens without a Gatekeeper warning.
+`npm run app` builds the app and installs it to `/Applications`, replacing the old copy. Run it again after every change. The app is not signed, but a build from source opens without a Gatekeeper warning.
 
 For development:
 
