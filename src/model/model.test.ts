@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cardsOf, createBoard, createCard, deleteBoard, deleteCard, lanesOf, moveCard, moveLane, seed, stageOf, updateCard } from "./ops";
 import { diff, isEmpty } from "./diff";
-import { emptyData } from "./types";
+import { emptyData, retireGreen } from "./types";
 
 const titles = (d: ReturnType<typeof emptyData>, laneId: string) => cardsOf(d, laneId).map((c) => c.title);
 
@@ -72,5 +72,16 @@ describe("lane stage", () => {
     expect(["Doing", " in progress ", "WIP", "Review"].map(stageOf)).toEqual(["doing", "doing", "doing", "doing"]);
     expect(["Done", "Done!", "Shipped", "completed"].map(stageOf)).toEqual(["done", "done", "done", "done"]);
     expect(["To do", "Backlog", "Not done", "Doing later"].map(stageOf)).toEqual([undefined, undefined, undefined, undefined]);
+  });
+});
+
+describe("retireGreen", () => {
+  it("turns old green cards pink and leaves the rest alone", () => {
+    const card = (id: string, label: string | null) => ({ id, laneId: "l", title: id, notes: "", due: null, label, position: 1, createdAt: 1, updatedAt: 1 });
+    const d = { boards: {}, lanes: {}, cards: { a: card("a", "sage"), b: card("b", "sun"), c: card("c", null) } } as never;
+    const out = retireGreen(d) as { cards: Record<string, { label: string | null }> };
+    expect([out.cards.a.label, out.cards.b.label, out.cards.c.label]).toEqual(["rose", "sun", null]);
+    const clean = { boards: {}, lanes: {}, cards: { b: card("b", "sun") } } as never;
+    expect(retireGreen(clean)).toBe(clean);
   });
 });

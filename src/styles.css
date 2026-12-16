@@ -12,14 +12,15 @@
 
   --stock-sun: #ffe14a;
   --stock-sky: #93d4ff;
-  --stock-sage: #a3eba1;
+  --stock-rose: #ffb8da;
   --stock-clay: #ffb68c;
   --stock-lilac: #d4c0ff;
   --ink-sun: #f5c400;
   --ink-sky: #1e9df0;
-  --ink-sage: #2fbf55;
+  --ink-rose: #f2509c;
   --ink-clay: #ff7a30;
   --ink-lilac: #8f62ff;
+  --done: #a3eba1;
   --ink-hover: #262626;
   --on-ink: rgba(244, 244, 244, 0.18);
   --scrim: rgba(244, 244, 244, 0.62);
@@ -151,14 +152,14 @@ input.lane-name { background: var(--paper-up); border-radius: 8px; padding: 0 8p
 .card { position: relative; flex: none; background: var(--paper-up); border-radius: 12px; padding: var(--pad-card); font-size: var(--fs-card); }
 .card.stock-sun, .ph-card.stock-sun { background: var(--stock-sun); }
 .card.stock-sky, .ph-card.stock-sky { background: var(--stock-sky); }
-.card.stock-sage, .ph-card.stock-sage { background: var(--stock-sage); }
+.card.stock-rose, .ph-card.stock-rose { background: var(--stock-rose); }
 .card.stock-clay, .ph-card.stock-clay { background: var(--stock-clay); }
 .card.stock-lilac, .ph-card.stock-lilac { background: var(--stock-lilac); }
-/* Stage, from the lane name. Doing drifts through its own color; Done goes grey. */
-.card, .ph-card { --g1: #9fe6ac; --g2: #e2fadc; }
+/* Stage, from the lane name. Doing drifts through its own color; Done is always green, whatever the label. */
+.card, .ph-card { --g1: #a9dcff; --g2: #e3f3ff; }
 .card.stock-sun, .ph-card.stock-sun { --g1: var(--stock-sun); }
 .card.stock-sky, .ph-card.stock-sky { --g1: var(--stock-sky); }
-.card.stock-sage, .ph-card.stock-sage { --g1: var(--stock-sage); }
+.card.stock-rose, .ph-card.stock-rose { --g1: var(--stock-rose); }
 .card.stock-clay, .ph-card.stock-clay { --g1: var(--stock-clay); }
 .card.stock-lilac, .ph-card.stock-lilac { --g1: var(--stock-lilac); }
 .card[class*="stock-"], .ph-card[class*="stock-"] { --g2: color-mix(in oklab, var(--g1) 40%, #fff); }
@@ -167,7 +168,7 @@ input.lane-name { background: var(--paper-up); border-radius: 8px; padding: 0 8p
   animation: drift 7s ease-in-out infinite alternate;
 }
 @keyframes drift { to { background-position: 100% 0; } }
-[data-stage="done"] .card:not(.composer), [data-stage="done"] .ph-card { background: var(--paper); color: var(--muted); }
+[data-stage="done"] .card:not(.composer), [data-stage="done"] .ph-card { background: var(--done); }
 .card .title { line-height: 1.32; overflow-wrap: anywhere; }
 .card .due { margin-top: 8px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .card .due.late { color: var(--red); }
@@ -218,7 +219,7 @@ body.dragging, body.dragging * { cursor: grabbing !important; }
 .swatch.on { box-shadow: 0 0 0 2px var(--paper-up), 0 0 0 4px var(--ink); }
 .ink-sun { background: var(--ink-sun); }
 .ink-sky { background: var(--ink-sky); }
-.ink-sage { background: var(--ink-sage); }
+.ink-rose { background: var(--ink-rose); }
 .ink-clay { background: var(--ink-clay); }
 .ink-lilac { background: var(--ink-lilac); }
 .swatch-hint { margin-left: auto; }

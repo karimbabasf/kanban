@@ -1,6 +1,6 @@
 export type Id = string;
 
-export const LABELS = ["sun", "sky", "sage", "clay", "lilac"] as const;
+export const LABELS = ["sun", "sky", "rose", "clay", "lilac"] as const;
 export type Label = (typeof LABELS)[number];
 
 export interface Board {
@@ -43,6 +43,15 @@ export interface Rows {
 export interface Changes {
   upsert: Rows;
   delete: { boards: Id[]; lanes: Id[]; cards: Id[] };
+}
+
+/** Green was a label until it became the Done color; old green cards turn pink, same key. */
+export function retireGreen(d: Data): Data {
+  const old = Object.values(d.cards).filter((c) => (c.label as string) === "sage");
+  if (!old.length) return d;
+  const cards = { ...d.cards };
+  for (const c of old) cards[c.id] = { ...c, label: "rose" };
+  return { ...d, cards };
 }
 
 export const emptyData = (): Data => ({ boards: {}, lanes: {}, cards: {} });

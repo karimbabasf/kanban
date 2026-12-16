@@ -160,7 +160,7 @@ export function seed(now = Date.now(), touch = false): Data {
     add(todo.id, "Swipe a card left to delete it", "Undo brings it back.", "clay");
     add(todo.id, "Tap a card to open it", "Notes, a due date, a color and the lane all live here.", "sun");
     add(doing.id, "Swipe the board sideways to change lanes", "Or tap a lane at the top.", "sky");
-    add(done.id, "Everything saves on this phone", "Nothing leaves the device. To keep it like an app, tap Share, then Add to Home Screen.", "sage");
+    add(done.id, "Everything saves on this phone", "Nothing leaves the device. To keep it like an app, tap Share, then Add to Home Screen.");
     return d;
   }
   add(todo.id, "Press N to add a card", "Type a title and press Enter. The next empty card opens right away, so you can dump a list fast. Esc stops.");
@@ -168,6 +168,6 @@ export function seed(now = Date.now(), touch = false): Data {
   add(todo.id, "Press 1 to 5 to color a card", "0 clears the color.", "sun");
   add(todo.id, "Cmd K finds any command", "Boards, lanes, cards, and every action live there.");
   add(doing.id, "Arrows or H J K L move the selection", "Enter renames the card. E jumps to these notes. Esc comes back to the board.", "sky");
-  add(done.id, "Every change is saved to disk", "Cmd Z undoes anything, deletes included. Delete this board from Cmd K when you are done with it.", "sage");
+  add(done.id, "Every change is saved to disk", "Cmd Z undoes anything, deletes included. Delete this board from Cmd K when you are done with it.");
   return d;
 }

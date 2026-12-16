@@ -1,4 +1,4 @@
-import type { Changes, Data, Rows } from "./types";
+import { retireGreen, type Changes, type Data, type Rows } from "./types";
 import { diff, isEmpty, toData } from "./diff";
 import { store } from "./store";
 
@@ -75,6 +75,7 @@ export async function boot(seed: () => Data) {
     fresh = true;
   }
   saved = fresh ? { boards: {}, lanes: {}, cards: {} } : data;
+  data = retireGreen(data);
   store.init(data);
   store.subscribe(() => {
     if (store.state.data !== saved) queueMicrotask(flush);
